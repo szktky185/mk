@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合同会社サンプルコーポレーション - 物件情報詳細（図面付き）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        body.modal-active {
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+    </style>
+    <script>
+        function showCategory(category) {
+            const categories = ['land', 'apartment', 'building', 'mansion'];
+            categories.forEach(cat => {
+                document.getElementById(cat).classList.add('hidden');
+                document.getElementById('btn-' + cat).classList.remove('bg-blue-600', 'text-white');
+                document.getElementById('btn-' + cat).classList.add('bg-gray-100', 'text-gray-700');
+            });
+            document.getElementById(category).classList.remove('hidden');
+            document.getElementById('btn-' + category).classList.remove('bg-gray-100', 'text-gray-700');
+            document.getElementById('btn-' + category).classList.add('bg-blue-600', 'text-white');
+        }
+
+        function openModal(title, imgSrc) {
+            document.getElementById('modalTitle').textContent = title + ' - 間取り図・図面';
+            document.getElementById('modalImage').src = imgSrc;
+            document.getElementById('imageModal').classList.remove('opacity-0', 'pointer-events-none');
+            document.getElementById('imageModal').classList.add('opacity-100');
+            document.body.classList.add('modal-active');
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.add('opacity-0', 'pointer-events-none');
+            document.getElementById('imageModal').classList.remove('opacity-100');
+            document.body.classList.remove('modal-active');
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans leading-relaxed">
+
+    <!-- ヘッダー -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-lg md:text-xl font-extrabold text-blue-950 tracking-tight">
+                合同会社サンプルコーポレーション
+            </h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-semibold text-gray-600">
+                <a href="#services" class="hover:text-blue-900 transition">事業内容・物件</a>
+                <a href="#company" class="hover:text-blue-900 transition">会社概要</a>
+            </nav>
+            <a href="#contact" class="bg-blue-950 text-white px-5 py-2.5 rounded text-sm font-semibold hover:bg-blue-900 transition shadow-sm">
+                お問い合わせ
+            </a>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="hero-bg text-white py-28 text-center px-6">
+        <div class="max-w-4xl mx-auto">
+            <span class="inline-block bg-blue-600/20 text-blue-300 px-4 py-1 rounded-full text-xs font-semibold tracking-wider uppercase mb-6 border border-blue-500/30">
+                Trust & Community
+            </span>
+            <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight mb-8">
+                確かな視点と情報力で、<br>不動産取引をサポート
+            </h2>
+            <p class="text-base md:text-lg text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+                合同会社サンプルコーポレーションは、土地からアパート、ビル、マンションまで、専門的な視点でお客様の不動産取引をサポートします。
+            </p>
+            <a href="#services" class="bg-blue-600 text-white px-8 py-3.5 rounded-lg text-sm font-bold hover:bg-blue-500 transition shadow-xl inline-block">
+                物件を見る
+            </a>
+        </div>
+    </section>
+
+    <!-- 事業内容・物件セクション -->
+    <section id="services" class="py-20 bg-white px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h3 class="text-xs text-blue-600 font-extrabold tracking-widest uppercase mb-2">OUR SERVICES</h3>
+                <p class="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">物件情報一覧</p>
+            </div>
+
+            <!-- カテゴリ選択ボタン -->
+            <div class="flex flex-wrap justify-center gap-4 mb-16">
+                <button id="btn-land" onclick="showCategory('land')" class="px-6 py-3 rounded-lg text-sm font-bold transition shadow-sm bg-blue-600 text-white">土地</button>
+                <button id="btn-apartment" onclick="showCategory('apartment')" class="px-6 py-3 rounded-lg text-sm font-bold transition shadow-sm bg-gray-100 text-gray-700 hover:bg-gray-200">収益アパート</button>
+                <button id="btn-building" onclick="showCategory('building')" class="px-6 py-3 rounded-lg text-sm font-bold transition shadow-sm bg-gray-100 text-gray-700 hover:bg-gray-200">ビル</button>
+                <button id="btn-mansion" onclick="showCategory('mansion')" class="px-6 py-3 rounded-lg text-sm font-bold transition shadow-sm bg-gray-100 text-gray-700 hover:bg-gray-200">マンション</button>
+            </div>
+
+            <!-- 土地リスト -->
+            <div id="land" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">土地</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">所沢市 住宅用地</h4>
+                        
+                        <!-- 間取り図・図面イメージのサムネイル -->
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('所沢市 住宅用地', 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80" alt="図面サンプル" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">5,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県所沢市元町1-2</p>
+                            <p><span class="font-bold text-gray-400">敷地面積:</span> 150.50㎡</p>
+                            <p><span class="font-bold text-gray-400">図面:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('所沢市 住宅用地', 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">広々とした敷地で、閑静な住宅街に位置する好立地な物件です。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">土地</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">川越市 商業用地</h4>
+                        
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('川越市 商業用地', 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="図面サンプル" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">8,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県川越市脇田本町15-3</p>
+                            <p><span class="font-bold text-gray-400">敷地面積:</span> 200.00㎡</p>
+                            <p><span class="font-bold text-gray-400">図面:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('川越市 商業用地', 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">人通りの多いエリアに面しており、店舗やオフィス用地に最適です。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">土地</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">さいたま市緑区 住宅用地</h4>
+                        
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('さいたま市緑区 住宅用地', 'https://images.unsplash.com/photo-1600585154040-366922ab4c25?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154040-366922ab4c25?auto=format&fit=crop&w=600&q=80" alt="図面サンプル" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">4,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県さいたま市緑区東浦和4丁目</p>
+                            <p><span class="font-bold text-gray-400">敷地面積:</span> 120.20㎡</p>
+                            <p><span class="font-bold text-gray-400">図面:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('さいたま市緑区 住宅用地', 'https://images.unsplash.com/photo-1600585154040-366922ab4c25?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">公園が近く子育て世代に人気のエリアです。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">土地</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">志木市 駅前土地</h4>
+                        
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('志木市 駅前土地', 'https://images.unsplash.com/photo-1600585154589-9a2503947477?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154589-9a2503947477?auto=format&fit=crop&w=600&q=80" alt="図面サンプル" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">1 億 2,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県志木市本町5丁目</p>
+                            <p><span class="font-bold text-gray-400">敷地面積:</span> 300.50㎡</p>
+                            <p><span class="font-bold text-gray-400">図面:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('志木市 駅前土地', 'https://images.unsplash.com/photo-1600585154589-9a2503947477?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">駅から徒歩2分の好立地。商業ビルや集合住宅の開発に適しています。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">土地</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">和光市 工場跡地</h4>
+                        
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('和光市 工場跡地', 'https://images.unsplash.com/photo-1600585154784-a1e48545ab5c?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154784-a1e48545ab5c?auto=format&fit=crop&w=600&q=80" alt="図面サンプル" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">6,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県和光市下新倉3丁目</p>
+                            <p><span class="font-bold text-gray-400">敷地面積:</span> 160.00㎡</p>
+                            <p><span class="font-bold text-gray-400">図面:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('和光市 工場跡地', 'https://images.unsplash.com/photo-1600585154784-a1e48545ab5c?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">広い敷地面積を有し、多様な用途に利用可能な土地です。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+            </div>
+
+            <!-- アパートリスト -->
+            <div id="apartment" class="hidden grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- アパート 1 -->
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">収益アパート</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">エムケーハイツ 1棟</h4>
+                        
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('エムケーハイツ 1棟', 'https://images.unsplash.com/photo-1600585154726-e26521791d29?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154726-e26521791d29?auto=format&fit=crop&w=600&q=80" alt="間取り図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">1 億 5,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県所沢市有楽町</p>
+                            <p><span class="font-bold text-gray-400">間取り:</span> 1K (全10戸)</p>
+                            <p><span class="font-bold text-gray-400">利回り:</span> 7.2%</p>
+                            <p><span class="font-bold text-gray-400">図面:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('エムケーハイツ 1棟', 'https://images.unsplash.com/photo-1600585154726-e26521791d29?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">満室稼働中、安定した収益物件です。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">収益アパート</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">サンライズコート 1棟</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('サンライズコート 1棟', 'https://images.unsplash.com/photo-1600585154363-667e82bf6956?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154363-667e82bf6956?auto=format&fit=crop&w=600&q=80" alt="間取り図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">2 億 1,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県川越市砂新田</p>
+                            <p><span class="font-bold text-gray-400">間取り:</span> 2LDK (全8戸)</p>
+                            <p><span class="font-bold text-gray-400">利回り:</span> 5.8%</p>
+                            <p><span class="font-bold text-gray-400">図面:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('サンライズコート 1棟', 'https://images.unsplash.com/photo-1600585154363-667e82bf6956?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">築浅で設備が充実しており、高い入居率を維持しています。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">収益アパート</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">グリーンヒルズ 1棟</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('グリーンヒルズ 1棟', 'https://images.unsplash.com/photo-1600585154539-391dcd4fce6e?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154539-391dcd4fce6e?auto=format&fit=crop&w=600&q=80" alt="間取り図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">1 億 3,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県さいたま市桜区</p>
+                            <p><span class="font-bold text-gray-400">間取り:</span> 3LDK (全6戸)</p>
+                            <p><span class="font-bold text-gray-400">利回り:</span> 6.5%</p>
+                            <p><span class="font-bold text-gray-400">図面:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('グリーンヒルズ 1棟', 'https://images.unsplash.com/photo-1600585154539-391dcd4fce6e?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">閑静な住宅街にあるファミリー向けのアパートです。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">収益アパート</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">メゾン・ド・和光 1棟</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('メゾン・ド・和光 1棟', 'https://images.unsplash.com/photo-1600585154589-9a2503947477?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154589-9a2503947477?auto=format&fit=crop&w=600&q=80" alt="間取り図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">1 億 8,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県和光市丸山台</p>
+                            <p><span class="font-bold text-gray-400">間取り:</span> 1LDK (全12戸)</p>
+                            <p><span class="font-bold text-gray-400">利回り:</span> 6.1%</p>
+                            <p><span class="font-bold text-gray-400">図面:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('メゾン・ド・和光 1棟', 'https://images.unsplash.com/photo-1600585154589-9a2503947477?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">和光市駅から徒歩圏内の良好なアクセス環境です。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">収益アパート</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">リバーサイドハイム 1棟</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('リバーサイドハイム 1棟', 'https://images.unsplash.com/photo-1600585154040-366922ab4c25?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154040-366922ab4c25?auto=format&fit=crop&w=600&q=80" alt="間取り図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">9,500 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県志木市館</p>
+                            <p><span class="font-bold text-gray-400">間取り:</span> 2DK (全8戸)</p>
+                            <p><span class="font-bold text-gray-400">利回り:</span> 8.0%</p>
+                            <p><span class="font-bold text-gray-400">図面:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('リバーサイドハイム 1棟', 'https://images.unsplash.com/photo-1600585154040-366922ab4c25?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">低価格帯ながらも高い利回りが期待できる投資物件です。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+            </div>
+
+            <!-- ビルリスト -->
+            <div id="building" class="hidden grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">ビル</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">エムケー第一ビル</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('エムケー第一ビル', 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="平面図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">3 億 2,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県川越市脇田本町</p>
+                            <p><span class="font-bold text-gray-400">構造:</span> 鉄骨造4階建</p>
+                            <p><span class="font-bold text-gray-400">敷地面積:</span> 350.00㎡</p>
+                            <p><span class="font-bold text-gray-400">平面図:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('エムケー第一ビル', 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">駅近の商業ビル。複数テナントが入り安定収益が見込めます。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">ビル</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">駅前ビジネスビル</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('駅前ビジネスビル', 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80" alt="平面図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">5 億円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県さいたま市大宮区桜木町</p>
+                            <p><span class="font-bold text-gray-400">構造:</span> 鉄筋コンクリート造6階建</p>
+                            <p><span class="font-bold text-gray-400">敷地面積:</span> 500.00㎡</p>
+                            <p><span class="font-bold text-gray-400">平面図:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('駅前ビジネスビル', 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">オフィス需要の高い駅前の一等地に建つ大型オフィスビルです。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">ビル</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">〇〇ビル</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('〇〇ビル', 'https://images.unsplash.com/photo-1600585154040-366922ab4c25?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154040-366922ab4c25?auto=format&fit=crop&w=600&q=80" alt="平面図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">4 億 5,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県所沢市東町</p>
+                            <p><span class="font-bold text-gray-400">構造:</span> 鉄骨造5階建</p>
+                            <p><span class="font-bold text-gray-400">敷地面積:</span> 400.00㎡</p>
+                            <p><span class="font-bold text-gray-400">平面図:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('〇〇ビル', 'https://images.unsplash.com/photo-1600585154040-366922ab4c25?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">視認性が高く、店舗やショールームとして優れた物件です。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">ビル</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">オフィスプラザ 1棟</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('オフィスプラザ 1棟', 'https://images.unsplash.com/photo-1600585154726-e26521791d29?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154726-e26521791d29?auto=format&fit=crop&w=600&q=80" alt="平面図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">2 億 8,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県和光市本町</p>
+                            <p><span class="font-bold text-gray-400">構造:</span> 鉄骨造3階建</p>
+                            <p><span class="font-bold text-gray-400">敷地面積:</span> 280.00㎡</p>
+                            <p><span class="font-bold text-gray-400">平面図:</span> <span class="text-gray-400 cursor-pointer hover:underline" onclick="openModal('オフィスプラザ 1棟', 'https://images.unsplash.com/photo-1600585154726-e26521791d29?auto=format&fit=crop&w=600&q=80')">確認する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">小規模オフィスやアトリエとしての需要がある物件です。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">ビル</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">志木中央ビル</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('志木中央ビル', 'https://images.unsplash.com/photo-1600585154363-667e82bf6956?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154363-667e82bf6956?auto=format&fit=crop&w=600&q=80" alt="平面図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">3 億 5,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県志木市本町</p>
+                            <p><span class="font-bold text-gray-400">構造:</span> 鉄筋コンクリート造5階建</p>
+                            <p><span class="font-bold text-gray-400">敷地面積:</span> 420.00㎡</p>
+                            <p><span class="font-bold text-gray-400">平面図:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('志木中央ビル', 'https://images.unsplash.com/photo-1600585154363-667e82bf6956?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">全フロア賃貸中で、継続的なキャッシュフローが見込めます。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+            </div>
+
+            <!-- マンションリスト -->
+            <div id="mansion" class="hidden grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">マンション</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">パークコート浦和</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('パークコート浦和', 'https://images.unsplash.com/photo-1600585154539-391dcd4fce6e?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154539-391dcd4fce6e?auto=format&fit=crop&w=600&q=80" alt="間取り図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">6,000 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県さいたま市浦和区高砂</p>
+                            <p><span class="font-bold text-gray-400">間取り:</span> 3LDK (75.00㎡)</p>
+                            <p><span class="font-bold text-gray-400">間取り図:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('パークコート浦和', 'https://images.unsplash.com/photo-1600585154539-391dcd4fce6e?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">人気の浦和エリア。通勤・通学に非常に便利な高級マンションです。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">マンション</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">シティタワー川越</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('シティタワー川越', 'https://images.unsplash.com/photo-1600585154589-9a2503947477?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154589-9a2503947477?auto=format&fit=crop&w=600&q=80" alt="間取り図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">8,500 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県川越市中原町</p>
+                            <p><span class="font-bold text-gray-400">間取り:</span> 4LDK (90.50㎡)</p>
+                            <p><span class="font-bold text-gray-400">間取り図:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('シティタワー川越', 'https://images.unsplash.com/photo-1600585154589-9a2503947477?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">タワーマンション特有の素晴らしい眺望と充実した共用施設があります。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">マンション</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">グランデュオ大宮</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('グランデュオ大宮', 'https://images.unsplash.com/photo-1600585154784-a1e48545ab5c?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154784-a1e48545ab5c?auto=format&fit=crop&w=600&q=80" alt="間取り図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">7,200 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県さいたま市大宮区仲町</p>
+                            <p><span class="font-bold text-gray-400">間取り:</span> 2LDK (60.00㎡)</p>
+                            <p><span class="font-bold text-gray-400">間取り図:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('グランデュオ大宮', 'https://images.unsplash.com/photo-1600585154784-a1e48545ab5c?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">大宮駅至近の好立地物件です。投資用としても高い需要があります。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">マンション</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">エムケーレジデンス志木</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('エムケーレジデンス志木', 'https://images.unsplash.com/photo-1600585154040-366922ab4c25?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154040-366922ab4c25?auto=format&fit=crop&w=600&q=80" alt="間取り図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">5,200 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県志木市幸町</p>
+                            <p><span class="font-bold text-gray-400">間取り:</span> 1LDK (45.00㎡)</p>
+                            <p><span class="font-bold text-gray-400">間取り図:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('エムケーレジデンス志木', 'https://images.unsplash.com/photo-1600585154040-366922ab4c25?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">ファミリーや単身者に人気のエリア。管理体制良好な物件です。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-2 py-1 rounded mb-4">マンション</span>
+                        <h4 class="text-lg font-extrabold text-gray-900 mb-2">サンクレイドル和光</h4>
+
+                        <div class="cursor-pointer group mb-4 relative overflow-hidden rounded-lg shadow-sm border border-gray-200" onclick="openModal('サンクレイドル和光', 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80')">
+                            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80" alt="間取り図" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                <span class="text-white text-xs font-bold bg-blue-600 px-3 py-1.5 rounded-full shadow">図面を拡大</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-600 mb-6">
+                            <p><span class="font-bold text-gray-400">価格:</span> <span class="text-blue-950 font-bold text-base">4,800 万円</span></p>
+                            <p><span class="font-bold text-gray-400">所在地:</span> 埼玉県和光市本町</p>
+                            <p><span class="font-bold text-gray-400">間取り:</span> 3LDK (70.00㎡)</p>
+                            <p><span class="font-bold text-gray-400">間取り図:</span> <span class="text-red-500 cursor-pointer hover:underline" onclick="openModal('サンクレイドル和光', 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80')">拡大表示する</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-6">和光市駅からアクセスの良い、手頃な価格帯のマンションです。</p>
+                    </div>
+                    <a href="javascript:void(0);" onclick="return false;" class="w-full bg-gray-400 text-white text-center py-3 rounded-lg text-xs font-bold cursor-not-allowed">この物件について問い合わせる</a>
+                </div>
+            </div>
+
+            <!-- JavaScriptでカテゴリの表示を切り替えるスクリプトを追加 -->
+            <script>
+                // 初期表示ではland以外を隠す設定
+                document.getElementById('apartment').classList.remove('hidden');
+                document.getElementById('apartment').classList.add('grid');
+                document.getElementById('building').classList.remove('hidden');
+                document.getElementById('building').classList.add('grid');
+                document.getElementById('mansion').classList.remove('hidden');
+                document.getElementById('mansion').classList.add('grid');
+                
+                // 初回は非表示に直す
+                document.getElementById('apartment').classList.add('hidden');
+                document.getElementById('building').classList.add('hidden');
+                document.getElementById('mansion').classList.add('hidden');
+            </script>
+
+        </div>
+    </section>
+
+    <!-- 画像拡大用モーダル -->
+    <div id="imageModal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-50 bg-black/75">
+        <div class="modal-overlay absolute w-full h-full bg-gray-900 opacity-50" onclick="closeModal()"></div>
+        
+        <div class="modal-container bg-white w-11/12 md:max-w-2xl mx-auto rounded-2xl shadow-lg z-50 overflow-y-auto">
+            
+            <div class="modal-close absolute top-4 right-5 cursor-pointer flex flex-col items-center mt-4 mr-4 text-white text-sm z-50 hover:text-gray-300" onclick="closeModal()">
+                <svg class="fill-current text-white" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+                    <path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"></path>
+                </svg>
+                (Esc)
+            </div>
+
+            <!-- Add margin if you want to see some shadow-border -->
+            <div class="modal-content py-6 text-left px-8">
+                <!-- Title -->
+                <div class="flex justify-between items-center pb-3">
+                    <p class="text-xl font-extrabold text-blue-950" id="modalTitle">間取り図・図面</p>
+                    <div class="cursor-pointer z-50" onclick="closeModal()">
+                        <svg class="fill-current text-black hover:text-gray-500" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+                            <path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Body -->
+                <div class="flex justify-center">
+                    <img id="modalImage" src="" alt="拡大図面" class="max-h-[450px] object-contain rounded shadow-sm">
+                </div>
+
+                <!-- Footer -->
+                <div class="flex justify-end pt-4">
+                    <button class="px-5 bg-blue-950 text-white p-3 rounded text-sm font-bold hover:bg-blue-900" onclick="closeModal()">閉じる</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 会社概要 -->
+    <section id="company" class="py-16 bg-gray-50 border-t border-b border-gray-200 px-6">
+        <div class="max-w-3xl mx-auto bg-white p-10 rounded-2xl shadow-sm border border-gray-100">
+            <h3 class="text-2xl font-extrabold text-gray-900 text-center mb-8">会社概要</h3>
+            <div class="space-y-4 text-sm">
+                <div class="flex border-b border-gray-100 pb-4">
+                    <span class="font-bold text-gray-400 w-32">会社名</span>
+                    <span class="text-gray-900 font-semibold">合同会社サンプルコーポレーション</span>
+                </div>
+                <div class="flex border-b border-gray-100 pb-4">
+                    <span class="font-bold text-gray-400 w-32">事業内容</span>
+                    <span class="text-gray-700">不動産の売買・仲介（土地、収益アパート、ビル、マンション）</span>
+                </div>
+                <div class="flex">
+                    <span class="font-bold text-gray-400 w-32">所在地</span>
+                    <span class="text-gray-700">埼玉県周辺</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="bg-gray-900 text-gray-600 py-12 text-center text-xs px-6 border-t border-gray-800">
+        <p>&copy; 2026 合同会社サンプルコーポレーション All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
